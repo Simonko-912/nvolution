@@ -24,7 +24,7 @@ GENERATION_STEPS = 1000  # cycles per generation
 SCENT_SPREAD_RADIUS = 6
 SCENT_FALLOFF = 1.5
 SHOW_SCENT = True
-LAYER_NEURONS = 16  # hidden layer size
+LAYER_NEURONS = 64  # hidden layer size
 MODEL_SAVE_PATH = "newest"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
