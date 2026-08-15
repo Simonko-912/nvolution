@@ -8,7 +8,7 @@ A Python simulation where creatures with neural network brains evolve to find fo
 - 👁️ Ray-cast vision system (36 segments)
 - 👃 Scent-based communication between creatures
 - 🧬 Genetic mutation and evolution across generations
-- 🏗️ Wall obstacles (in `walls.py`)
+- 🧱 Wall obstacles (in `walls.py`)
 - 📊 Graph visualization of evolution progress (in `graph.py`)
 - 🔧 Multiple backends: NumPy, PyTorch, or hybrid CPU/GPU
 - 🏁 Headless mode for server/cloud training (in `headless.py`)
