@@ -1,71 +1,76 @@
-# Nvolution
-<p align="center"> 
-    <img src="https://img.shields.io/github/issues/Simonko-912/nvolution" alt="Issues">
-    <img src="https://img.shields.io/github/forks/Simonko-912/nvolution" alt="Forks">
-    <img src="https://img.shields.io/github/stars/Simonko-912/nvolution" alt="Stars">
-    <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License (Apache 2.0)">
-    <img src="https://img.shields.io/badge/version-0.0.1-blue" alt="Version">
-    <img src="https://img.shields.io/badge/contributors-2-orange" alt="Contributors">
-    <img src="https://img.shields.io/github/downloads/Simonko-912/nvolution/total" alt="Downloads">
-    <img src="https://img.shields.io/badge/build-passing-brightgreen" alt="Build Status"
-</p>
+# Nvolution - Evolutionary Neural Network Creature Simulation
 
-### Evolution creature neural network python game
-
-Watch creatures evolve after generations!
-
-## 📊 Evolution Analysis (58 generations)
-
-The simulation shows **clear evolutionary improvement**:
-
-| Phase | Avg Survival | Avg Food/Gen |
-|-------|-------------|--------------|
-| Early (1-10) | 56.9% | 53 |
-| Mid (11-30) | 68.0% | 280 |
-| Late (31-58) | 72.5% | 304 |
-
-**Key finding:** Food consumption increased **5.7x** from early to late generations. The creatures evolved dramatically better foraging strategies through neural network evolution!
-
-## Creatures
-1. Have 1 layer neural network brains (16 neurons total)
-2. Have 13 segment vision segments
-3. Communicate using scent
-4. Rare mutations
-5. Only the fittest survive
-6. (Default neuron amount is 64, you can set it to whatever you want the neurons to be, lower for worse devices, delete newest.json before updating)
-
-## Gameplay
-1. Only right click to make food right now
+A Python simulation where creatures with neural network brains evolve to find food, communicate via scent, and survive across generations.
 
 ## Features
-1. A lot of settings
-2. Saves best neural network to newest.json each generation
-3. Saves generation logs to simulation_log.json
-4. Three implementations: PyTorch, NumPy-only, and Hybrid (CPU/GPU)
 
-## Setting example:
-```python
-SCREEN_WIDTH, SCREEN_HEIGHT = 1000, 650 # Window size
-CREATURE_COUNT = 30 
-CREATURE_LIMIT = 100
-FOOD_COUNT = 300
-REPRODUCE_ENERGY = 170 # Minimal energy needed for 2 random creatures to reproduce
-START_ENERGY = 140 # Energy the creature starts with
-SCENT_GRID_SIZE = 20
-SCENT_DECAY = 0.95
-SCENT_STRENGTH = 17.0
-VISION_SEGMENTS = 36
-VISION_RANGE = 200
-GENERATION_STEPS = 1000  # cycles per generation
-SCENT_SPREAD_RADIUS = 6
-SCENT_FALLOFF = 1.5
-SHOW_SCENT = True
-LAYER_NEURONS = 64 # number of neurons for the hidden layer, before changing delete the old model!
+- 🧠 Neural network brains (1 hidden layer, configurable neurons)
+- 👁️ Ray-cast vision system (36 segments)
+- 👃 Scent-based communication between creatures
+- 🧬 Genetic mutation and evolution across generations
+- 🏗️ Wall obstacles (in `walls.py`)
+- 📊 Graph visualization of evolution progress (in `graph.py`)
+- 🔧 Multiple backends: NumPy, PyTorch, or hybrid CPU/GPU
+- 🏁 Headless mode for server/cloud training (in `headless.py`)
+- 📈 Benchmark tool for comparing configurations (in `benchmark.py`)
 
-MODEL_SAVE_PATH = "newest"
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python numpy_only.py    # CPU-only version
+python pytorch_only.py  # GPU/CPU PyTorch version
+python hybrid.py        # Hybrid NumPy+PyTorch
+python walls.py         # With wall obstacles
+python graph.py         # With evolution graphs
+python headless.py      # Headless server mode
+python benchmark.py     # Compare NN configurations
 ```
 
-## Example photos
-<img width="997" height="679" alt="image" src="https://github.com/user-attachments/assets/8b690143-55cf-4528-afa1-4196578fb4ff" />
-<img width="995" height="677" alt="image" src="https://github.com/user-attachments/assets/0fb21a0e-f192-4b00-b62d-bb070afa45eb" />
-<img width="399" height="306" alt="image" src="https://github.com/user-attachments/assets/79ef6730-3954-5062-b62d-1e6e8bac0052" /> <img width="884" height="653" alt="image" src="https://github.com/user-attachments/assets/44c45698-5c6f-4bc0-8f28-de28dec82cd2" />
+## Controls
+
+- **Right-click**: Spawn food
+- **Q**: Quit simulation
+
+## Configuration
+
+Edit `config.py` for centralized parameter tuning, or the config section at the top of each `.py` file:
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `CREATURE_COUNT` | Creatures per generation | 30 |
+| `FOOD_COUNT` | Food items | 300 |
+| `LAYER_NEURONS` | Hidden layer neurons | 64 |
+| `VISION_SEGMENTS` | Vision rays | 36 |
+| `VISION_RANGE` | Vision distance | 200 |
+| `GENERATION_STEPS` | Steps per generation | 1000 |
+| `REPRODUCE_ENERGY` | Energy needed to reproduce | 170 |
+
+## How It Works
+
+1. **Creatures** have neural network brains that take sensory inputs (vision, scent, energy, direction to food) and output actions (speed, turn, scent deposit, jump)
+2. **Each step**: Creatures sense environment → brain processes → creature moves → energy decreases
+3. **Reproduction**: When energy > threshold, two creatures reproduce with mutations
+4. **Evolution**: Best neural networks saved to `newest.json` each generation
+5. **Next generation** starts with mutated versions of successful brains
+
+## File Structure
+
+| File | Description |
+|------|-------------|
+| `numpy_only.py` | NumPy CPU-only version |
+| `pytorch_only.py` | PyTorch version (GPU if available) |
+| `hybrid.py` | Hybrid NumPy+PyTorch |
+| `walls.py` | Adds wall obstacles to environment |
+| `graph.py` | Shows evolution progress graphs |
+| `headless.py` | Headless server mode (no display, CLI args) |
+| `benchmark.py` | Compare NN configs (neurons, crossover, timing) |
+| `config.py` | Centralized configuration parameters |
+| `analyze.py` | Analyze simulation logs and evolution stats |
+| `requirements.txt` | Python dependencies |
+| `newest.json` | Saved best neural network |
+| `simulation_log.json` | Generation statistics log |
+
+## License
+
+Apache 2.0
